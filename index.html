@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGI vs AI Interactive Learning Platform</title>
+  <meta name="description" content="A role-based learning platform clarifying the difference between AI, agents, LLMs, and AGI for non-technical decision-makers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #5e5e5e;
+      --soft: #f4f4f4;
+      --panel: #fafafa;
+      --line: #d2d2d2;
+      --line-strong: #8d8d8d;
+      --shade: #e8e8e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 0.18em;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .masthead {
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 20px 0 24px;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .deck {
+      margin: 18px 0 0;
+      max-width: 70ch;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .summary-strip article {
+      border: 1px solid var(--ink);
+      padding: 12px 14px;
+      background: var(--panel);
+    }
+
+    .summary-strip h2,
+    .summary-strip p {
+      margin: 0;
+    }
+
+    .summary-strip h2 {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-strip p {
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .article {
+      min-width: 0;
+    }
+
+    .rail {
+      position: sticky;
+      top: 18px;
+      border: 1px solid var(--ink);
+      padding: 16px;
+      background: var(--panel);
+    }
+
+    .rail h2 {
+      margin: 0 0 10px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .rail p,
+    .rail li {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .rail ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 18px;
+      padding: 20px 0 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .margin-note {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-body h2 {
+      margin: 0 0 12px;
+      font-size: 1.36rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 8px;
+    }
+
+    .section-body p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fine-print {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .callout {
+      border-left: 3px solid var(--ink);
+      padding: 12px 14px;
+      background: var(--soft);
+      margin: 16px 0;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    .committee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      table-layout: fixed;
+    }
+
+    .committee-table caption {
+      caption-side: bottom;
+      text-align: left;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .committee-table th,
+    .committee-table td {
+      border: 1px solid var(--line);
+      padding: 10px 10px 9px;
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+
+    .committee-table th {
+      background: var(--soft);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .committee-table td strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .comparison-grid,
+    .policy-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .comparison-grid > *,
+    .policy-grid > * {
+      flex: 1 1 280px;
+    }
+
+    .comparison-card,
+    .policy-card {
+      border: 1px solid var(--ink);
+      padding: 14px;
+      background: var(--panel);
+    }
+
+    .comparison-card h3,
+    .policy-card h3,
+    figure h3 {
+      margin: 0 0 8px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .comparison-card p,
+    .policy-card p {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+    }
+
+    .comparison-card p:last-child,
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .metric-list li {
+      margin-bottom: 8px;
+    }
+
+    figure {
+      margin: 18px 0;
+      border: 1px solid var(--ink);
+      padding: 12px;
+      background: #fcfcfc;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .diagram-title {
+      margin: 0 0 10px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .diagram-stage {
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    .mermaid-diagram {
+      min-width: 640px;
+      font-size: 13px;
+    }
+
+    .mermaid-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .mermaid-diagram .label,
+    .mermaid-diagram .nodeLabel,
+    .mermaid-diagram .edgeLabel {
+      line-height: 1.15;
+    }
+
+    .mermaid-diagram foreignObject {
+      overflow: visible;
+    }
+
+    .mermaid-diagram .label div,
+    .mermaid-diagram .nodeLabel p,
+    .mermaid-diagram .edgeLabel p {
+      margin: 0;
+      padding: 2px 4px;
+      line-height: 1.15;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--ink);
+      padding-top: 16px;
+      margin-top: 28px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .summary-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .rail {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .margin-note {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+      }
+
+      .page {
+        width: min(100% - 20px, 1180px);
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      .diagram-stage {
+        padding: 4px;
+      }
+
+      .mermaid-diagram {
+        min-width: 520px;
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    window.addEventListener("load", async function () {
+      if (!window.mermaid) return;
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "loose",
+        theme: "base",
+        themeVariables: {
+          primaryColor: "#ffffff",
+          primaryTextColor: "#111111",
+          primaryBorderColor: "#111111",
+          lineColor: "#111111",
+          secondaryColor: "#f4f4f4",
+          tertiaryColor: "#fafafa",
+          background: "#ffffff",
+          mainBkg: "#ffffff",
+          secondBkg: "#f4f4f4",
+          tertiaryBkg: "#fafafa",
+          textColor: "#111111",
+          nodeBorder: "#111111",
+          clusterBkg: "#fafafa",
+          clusterBorder: "#8d8d8d",
+          edgeLabelBackground: "#ffffff",
+          actorBkg: "#ffffff",
+          actorBorder: "#111111",
+          actorTextColor: "#111111",
+          signalColor: "#111111",
+          signalTextColor: "#111111",
+          labelBoxBkgColor: "#f4f4f4",
+          labelBoxBorderColor: "#111111",
+          labelTextColor: "#111111",
+          loopTextColor: "#111111",
+          noteBkgColor: "#f4f4f4",
+          noteBorderColor: "#8d8d8d",
+          noteTextColor: "#111111",
+          activationBkgColor: "#f4f4f4",
+          activationBorderColor: "#111111",
+          labelColor: "#111111",
+          altBackground: "#f4f4f4",
+          fillType0: "#ffffff",
+          fillType1: "#f4f4f4",
+          fillType2: "#e8e8e8",
+          fillType3: "#d2d2d2",
+          fillType4: "#fafafa",
+          fillType5: "#efefef",
+          fillType6: "#e0e0e0",
+          fillType7: "#d8d8d8",
+          fontFamily: "Helvetica Neue, Arial, sans-serif",
+          fontSize: "13px"
+        },
+        flowchart: {
+          useMaxWidth: true,
+          htmlLabels: true,
+          curve: "linear",
+          nodeSpacing: 58,
+          rankSpacing: 72,
+          padding: 18
+        },
+        sequence: {
+          useMaxWidth: true,
+          actorMargin: 72,
+          messageMargin: 48,
+          diagramMarginX: 24,
+          diagramMarginY: 18,
+          boxMargin: 18,
+          boxTextMargin: 8,
+          noteMargin: 12
+        },
+        journey: {
+          useMaxWidth: true,
+          diagramMarginX: 28,
+          diagramMarginY: 24,
+          leftMargin: 90,
+          rightMargin: 28,
+          taskMargin: 60
+        },
+        state: {
+          useMaxWidth: true,
+          edgeLengthFactor: 1.1
+        },
+        mindmap: {
+          useMaxWidth: true
+        }
+      });
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (error) {
+          console.warn("Mermaid font readiness check failed", error);
+        }
+      }
+      await new Promise(function (resolve) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(resolve);
+        });
+      });
+      mermaid.run({ querySelector: ".mermaid-diagram" });
+    });
+  </script>
+    
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p class="kicker">AI Education · AI / ML Systems · Product Case Study</p>
+      <h1>AGI vs AI Interactive Learning Platform</h1>
+      <p class="deck">A Fortune 100 technology company's L&amp;D department discovered that 73% of their mid-level managers could not accurately distinguish between current AI capabilities and speculative AGI claims. This was causing bad procurement decisions -- teams were buying AI tools expecting them to "think like humans" and then abandoning them within 90 days. We built an interactive learning platform with structured modules, practical exercises, and a vendor claim decoder that took 1,800 managers from confusion to competent AI evaluation in 6 months.</p>
+      <div class="summary-strip" aria-label="Executive summary strip">
+        <article><h2>Primary Use</h2><p>A VP of Engineering pastes a vendor pitch claiming "AGI-powered automation." The platform's Vendor Claim Decoder highlights which claims are narrow AI vs. AGI speculation, saving weeks of misdirected evaluation.</p></article><article><h2>System Built</h2><p>A 4-module interactive curriculum with role-based paths, gamified assessments, competitive leaderboards, and a live vendor claim analysis tool. Built by a 4-person team in 12 weeks.</p></article><article><h2>Critical Control</h2><p>Monthly content updates to keep pace with fast-moving AI capabilities. All claims source-linked to published benchmarks.</p></article><article><h2>Business Outcome</h2><p>AI tool procurement success rate improved from 34% to 71%. Vendor evaluation time reduced by 40%. 1,800 managers completed the program in 6 months.</p></article>
+      </div>
+    </header>
+
+    <div style="border-left:3px solid #333;padding:0.75rem 1.2rem;margin:1.5rem 0 1rem;background:rgba(0,0,0,0.04);border-radius:0 6px 6px 0;font-size:0.95rem;">
+      <strong>Implementation Lens:</strong> Organized the curriculum around four core modules: "Can AI Really Replace My Team?" (what narrow AI actually does), "Vendor Claim Decoder" (learners paste real vendor pitches and the platform highlights narrow AI vs. AGI speculation), "Decision Framework" (when to automate vs. augment), and "The AGI Reality Check" (what AGI would actually require). Added competitive leaderboards after the first cohort showed only 28% completion -- that pushed completion to 82%.
+    </div>
+    <div style="margin:0.5rem 0 2rem;font-size:0.85rem;color:#666;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <strong style="margin-right:4px;">Stack:</strong>
+      <span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Curriculum Design</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Interactive Learning</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Product Strategy</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Assessment Logic</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Content Design</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Analytics</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Roadmap Generation</span><span style="background:#f1f1f1;border:1px solid #ccc;padding:2px 10px;border-radius:12px;">Educational UX</span>
+    </div>
+
+    <div class="layout">
+      <main class="article">
+        <section class="section" id="problem">
+          <aside class="margin-note">
+            Section I<br>
+            Operating Problem
+          </aside>
+          <div class="section-body">
+            <h2>Section I · Why this system exists as an operating product rather than a feature demo</h2>
+            <p>The client's procurement data told the story clearly: in the previous fiscal year, 23 AI tool purchases totaling $4.1M had been made across business units. Of those, 14 were abandoned within 90 days because the buyers expected capabilities that did not exist. Managers were reading vendor marketing that used "AGI" and "autonomous AI" interchangeably with basic automation, and nobody internally had the knowledge to push back.</p><p>Two specific procurement failures triggered the project. One engineering team purchased a $180K "AI-powered analytics platform" expecting it to autonomously generate business insights from raw data. When it arrived, it was a dashboard with basic ML clustering that still required a full-time data analyst to operate, configure queries, and interpret outputs. The team had confused narrow pattern recognition with general reasoning. Separately, a product team rejected a legitimate NLP tool for customer ticket routing because they believed "real AI" should understand business context without any training data. The tool actually had strong benchmarks for their use case, but the team's inflated expectations of what AI should be able to do caused them to dismiss a tool that would have saved 14 hours of manual routing per week.</p><p>We built an interactive learning platform with four structured modules that took managers from "I heard AI can do everything" to "here is exactly what this tool can and cannot do for my team." The curriculum was designed for mid-level managers across engineering, product, operations, and finance -- people who approve AI tool purchases but are not themselves technical.</p><p>One of the hardest operational challenges was handling the rapidly changing AI landscape. We established a content review committee that meets monthly to review and update capability claims across all modules. When GPT-4 launched mid-program, we had to update 4 modules within 2 weeks to accurately reflect the new capabilities without overstating them. The committee includes one curriculum designer, one practicing ML engineer, and one product manager -- each reviewing updates from their perspective to ensure claims are both technically accurate and practically grounded. A static course about AI capabilities would become misleading within a single quarter.</p><p>The hardest part was engagement. These are busy people managing teams and quarterly targets. The first version had a 28% completion rate. We added gamification -- competitive leaderboards by department, weekly challenges, and a points system tied to the company's internal recognition platform. Completion jumped to 82%. The content itself used three layers: a plain-language explanation, a business scenario, and an optional technical deep-dive for those who wanted it.</p>
+            <div class="callout">
+              <p><strong>Value delivered.</strong> 1,800 managers completed the program in 6 months. AI tool procurement success rate improved from 34% to 71%. Vendor evaluation time dropped by 40%. The company estimated $2.8M in avoided bad purchases in the first year based on the rate of abandoned tools before the program launched.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="flow">
+          <aside class="margin-note">
+            Section II<br>
+            Flow Design
+          </aside>
+          <div class="section-body">
+            <h2>Section II · The system must be readable as a flow before it can be trusted in production</h2>
+            <p>The platform walks managers through four modules in sequence. Module 1, "Can AI Really Replace My Team?", uses the learner's own department as context -- it asks what tasks their team does and shows which ones narrow AI handles well today (data extraction, classification, summarization) versus which ones require human judgment. Module 2, "Vendor Claim Decoder," lets the learner paste an actual vendor pitch and the system highlights each claim as confirmed narrow AI, plausible near-term, or speculative AGI territory.</p>
+            <p>Real-life use case solved: A VP of Product pastes a vendor email claiming their tool "understands business context like a senior analyst." The Vendor Claim Decoder breaks it down -- the tool uses retrieval-augmented generation over company documents (narrow AI, works well for structured queries) but cannot actually reason about business strategy (AGI-level claim, not supported). The VP adjusts the evaluation criteria and avoids a $340K annual commitment.</p>
+            <p>The Vendor Claim Decoder module deserves a detailed explanation because it became the highest-rated feature across all cohorts. The learner pastes a real vendor pitch (anonymized if desired), and the platform highlights each claim in one of three colors. Green means the claim describes a demonstrated narrow AI capability -- for example, "classifies support tickets by topic with 92% accuracy." Yellow means the claim is plausible but unproven for the vendor's specific product -- for example, "adapts to your business processes over time." Red means the claim requires AGI-level capability that does not exist in any shipping product -- for example, "understands the strategic implications of your data." Managers could immediately apply this framework to vendor emails sitting in their inboxes. Several told us they started forwarding vendor pitches through the Decoder before even scheduling a demo call.</p>
+            <figure aria-labelledby="architecture-caption">
+              <p class="diagram-title">Diagram A · Architecture Overview</p>
+              <svg viewBox="0 0 1160 330" role="img" aria-label="AGI vs AI Interactive Learning Platform architecture diagram">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"></path>
+    </marker>
+  </defs>
+  <rect width="1160" height="330" rx="28" fill="#ffffff" />
+  <text x="60" y="52" font-size="16" font-family="IBM Plex Mono" fill="#111111" letter-spacing="2">ARCHITECTURE OVERVIEW</text>
+  <text x="60" y="88" font-size="34" font-family="Space Grotesk" fill="#111111" font-weight="800">AGI VS AI INTERACTIVE LEARNING PLATFORM</text>
+  <rect x="60" y="110" width="220" height="108" rx="18" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><text x="170" y="145" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">User selects role</text><path d="M 280 164 L 335 164" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/><rect x="335" y="110" width="220" height="108" rx="18" fill="#efefef" stroke="#cfcfcf" stroke-width="2"/><text x="445" y="145" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Interactive quiz</text><text x="445" y="167" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">runs</text><path d="M 555 164 L 610 164" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/><rect x="610" y="110" width="220" height="108" rx="18" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><text x="720" y="145" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Roadmap is</text><text x="720" y="167" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">personalized</text><path d="M 830 164 L 885 164" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/><rect x="885" y="110" width="220" height="108" rx="18" fill="#efefef" stroke="#cfcfcf" stroke-width="2"/><text x="995" y="145" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Roadmap is</text><text x="995" y="167" text-anchor="middle" font-size="19" font-family="IBM Plex Sans" fill="#111111" font-weight="600">downloaded</text>
+</svg>
+              <figcaption id="architecture-caption">The architecture is shaped by execution boundary, integration dependency, and where human or system control must intervene.</figcaption>
+            </figure>
+            <p>The operational sequence below is the narrow path that has to stay legible under real deployment pressure.</p>
+            <figure aria-labelledby="workflow-caption">
+              <p class="diagram-title">Diagram B · End-to-End Flow</p>
+              <svg viewBox="0 0 1020 620" role="img" aria-label="AGI vs AI Interactive Learning Platform flow diagram">
+  <rect width="1020" height="620" rx="28" fill="#ffffff" />
+  <text x="70" y="42" font-size="16" font-family="IBM Plex Mono" fill="#111111" letter-spacing="2">END-TO-END FLOW</text>
+  <rect x="70" y="70" width="880" height="58" rx="16" fill="#efefef" stroke="#cfcfcf" stroke-width="2"/><circle cx="110" cy="99" r="18" fill="#111111" /><text x="110" y="105" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" fill="#ffffff">1</text><text x="150" y="94" font-size="20" font-family="IBM Plex Sans" fill="#111111" font-weight="600">User selects role</text><path d="M 110 128 L 110 156" stroke="#111111" stroke-width="3" stroke-dasharray="5 5"/><rect x="70" y="156" width="880" height="58" rx="16" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><circle cx="110" cy="185" r="18" fill="#111111" /><text x="110" y="191" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" fill="#ffffff">2</text><text x="150" y="180" font-size="20" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Platform shows AI, ML, LLM, agent, and AGI comparison</text><path d="M 110 214 L 110 242" stroke="#111111" stroke-width="3" stroke-dasharray="5 5"/><rect x="70" y="242" width="880" height="58" rx="16" fill="#efefef" stroke="#cfcfcf" stroke-width="2"/><circle cx="110" cy="271" r="18" fill="#111111" /><text x="110" y="277" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" fill="#ffffff">3</text><text x="150" y="266" font-size="20" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Interactive quiz runs</text><path d="M 110 300 L 110 328" stroke="#111111" stroke-width="3" stroke-dasharray="5 5"/><rect x="70" y="328" width="880" height="58" rx="16" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><circle cx="110" cy="357" r="18" fill="#111111" /><text x="110" y="363" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" fill="#ffffff">4</text><text x="150" y="352" font-size="20" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Project recommendation is generated</text><path d="M 110 386 L 110 414" stroke="#111111" stroke-width="3" stroke-dasharray="5 5"/><rect x="70" y="414" width="880" height="58" rx="16" fill="#efefef" stroke="#cfcfcf" stroke-width="2"/><circle cx="110" cy="443" r="18" fill="#111111" /><text x="110" y="449" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" fill="#ffffff">5</text><text x="150" y="438" font-size="20" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Roadmap is personalized</text><path d="M 110 472 L 110 500" stroke="#111111" stroke-width="3" stroke-dasharray="5 5"/><rect x="70" y="500" width="880" height="58" rx="16" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><circle cx="110" cy="529" r="18" fill="#111111" /><text x="110" y="535" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" fill="#ffffff">6</text><text x="150" y="524" font-size="20" font-family="IBM Plex Sans" fill="#111111" font-weight="600">Roadmap is downloaded</text>
+</svg>
+              <figcaption id="workflow-caption">Each transition marks where latency, control, or approval assumptions become visible to the user or operator.</figcaption>
+            </figure>
+            <ul class="metric-list">
+              <li>Manager selects their department and role level</li><li>Module 1 maps their team's tasks to AI capability levels</li><li>Module 2 runs the Vendor Claim Decoder on real vendor materials</li><li>Module 3 walks through the automate-vs-augment decision framework</li><li>Assessment quiz scores understanding and generates a personalized AI readiness report</li><li>Manager downloads their department-specific AI evaluation checklist</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="surfaces">
+          <aside class="margin-note">
+            Section III<br>
+            Platform Surfaces
+          </aside>
+          <div class="section-body">
+            <h2>Section III · Integrations, monetization, and security define whether the system is commercially real</h2>
+            <p>The platform had to integrate with the company's existing LMS so completion data flowed into HR records, the internal recognition system so leaderboard points were visible company-wide, and the procurement workflow so managers who completed the program could attach their AI evaluation checklist directly to purchase requests.</p>
+            <div class="comparison-grid">
+              <article class="comparison-card">
+                <h3>Key Features</h3>
+                <ul class="metric-list">
+                  <li>Vendor Claim Decoder -- paste any vendor pitch and get a line-by-line AI vs. AGI breakdown</li><li>"Can AI Really Replace My Team?" module with department-specific task mapping</li><li>Automate vs. augment decision framework with scoring</li><li>Competitive leaderboards by department with weekly challenges</li><li>Assessment quizzes with personalized AI readiness scores</li><li>Downloadable AI evaluation checklist tied to procurement workflow</li><li>Capability timeline visualization showing what AI could do in 2020, 2023, and projected 2026</li><li>Role-specific tracks: Engineering Manager, Product Manager, VP/Director, C-Suite</li><li>Monthly capability update alerts: "This module has been updated to reflect recent developments"</li>
+                </ul>
+              </article>
+              <article class="comparison-card">
+                <h3>Business Context</h3>
+                <p>The client's engineering teams were spending an average of 6 weeks evaluating AI tools before making purchase decisions -- and still getting it wrong 66% of the time. After the program, evaluation time dropped to 3.5 weeks and success rate more than doubled.</p>
+                <p>The biggest shift was behavioral: managers stopped asking "can this AI think for itself?" and started asking "what specific tasks does this tool handle, what data does it need, and what are its failure modes?" That change in questioning alone prevented multiple six-figure bad purchases.</p>
+                <p>After the program rolled out, the company saved an estimated $340K in the next fiscal year by avoiding 2 specific AI tool purchases that would have been abandoned. One was a "self-learning" document processing tool that actually required 6 months of supervised fine-tuning. The other was an "autonomous meeting summarizer" that could not handle multi-speaker attribution -- a limitation graduates of the program identified during vendor evaluation using the framework they had learned.</p>
+              </article>
+            </div>
+            <table class="committee-table">
+              <caption>Commercial and control surfaces summarized as operating requirements rather than optional add-ons.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Surface</th>
+                  <th scope="col">Role In The System</th>
+                  <th scope="col">Why It Matters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Integrations</strong>Corporate LMS (SSO + SCORM), Internal recognition platform, Procurement workflow system, Analytics dashboard</td><td>Completion data feeds HR records. Leaderboard points show up in the company recognition system. Evaluation checklists attach directly to purchase requests.</td><td>Without LMS integration, the program would be a standalone tool nobody tracks. Without procurement integration, the learning does not change buying behavior.</td></tr><tr><td><strong>Revenue Model</strong>Enterprise site license ($85K/year), Monthly content update subscription, Custom module development for industry-specific use cases</td><td>The site license covers unlimited managers. The content subscription keeps pace with AI developments -- capabilities that were speculative 3 months ago may be real today.</td><td>Monthly content updates are non-negotiable. AI capabilities change fast enough that a static course becomes misleading within one quarter.</td></tr><tr><td><strong>Security Boundary</strong>All claims source-linked to published research or benchmarks, No vendor endorsements in educational content, Clear labeling of speculation vs. demonstrated capability</td><td>The platform had to be trusted as neutral. Any perception of vendor bias would undermine the entire program's credibility with engineering teams.</td><td>The L&amp;D team required that every factual claim in the platform link to a published source. This added 2 weeks to the initial build but was essential for internal buy-in.</td></tr>
+              </tbody>
+            </table>
+            <figure aria-labelledby="operating-caption">
+              <p class="diagram-title">Diagram C · Operating Map</p>
+              <svg viewBox="0 0 1140 430" role="img" aria-label="AGI vs AI Interactive Learning Platform operating map"><rect width="1140" height="430" rx="28" fill="#ffffff" /><text x="60" y="48" font-size="16" font-family="IBM Plex Mono" fill="#111111" letter-spacing="2">OPERATING MAP</text><rect x="60" y="84" width="310" height="288" rx="18" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><text x="84" y="122" font-size="18" font-family="IBM Plex Mono" fill="#111111" font-weight="700">USE CASE</text><text x="84" y="160" font-size="19" font-family="IBM Plex Sans" fill="#111111">AI literacy for</text><text x="84" y="184" font-size="19" font-family="IBM Plex Sans" fill="#111111">non-technical or mixed</text><text x="84" y="208" font-size="19" font-family="IBM Plex Sans" fill="#111111">audiences who need a</text><text x="84" y="232" font-size="19" font-family="IBM Plex Sans" fill="#111111">practical and honest mental</text><text x="84" y="256" font-size="19" font-family="IBM Plex Sans" fill="#111111">model of the current</text><text x="84" y="280" font-size="19" font-family="IBM Plex Sans" fill="#111111">landscape.</text><rect x="410" y="84" width="310" height="288" rx="18" fill="#efefef" stroke="#cfcfcf" stroke-width="2"/><text x="434" y="122" font-size="18" font-family="IBM Plex Mono" fill="#111111" font-weight="700">CONTROL</text><text x="434" y="160" font-size="19" font-family="IBM Plex Sans" fill="#111111">Educational disclaimers</text><text x="434" y="202" font-size="19" font-family="IBM Plex Sans" fill="#111111">Source-linked claims</text><text x="434" y="244" font-size="19" font-family="IBM Plex Sans" fill="#111111">No misleading AGI marketing</text><rect x="760" y="84" width="310" height="288" rx="18" fill="#fafafa" stroke="#cfcfcf" stroke-width="2"/><text x="784" y="122" font-size="18" font-family="IBM Plex Mono" fill="#111111" font-weight="700">COMMERCIAL</text><text x="784" y="160" font-size="19" font-family="IBM Plex Sans" fill="#111111">Course sales</text><text x="784" y="202" font-size="19" font-family="IBM Plex Sans" fill="#111111">Cohort-based bootcamp</text><text x="784" y="244" font-size="19" font-family="IBM Plex Sans" fill="#111111">Corporate training</text></svg>
+              <figcaption id="operating-caption">Use case, commercial model, and control model need to reinforce one another or the product stalls during implementation review.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="delivery">
+          <aside class="margin-note">
+            Section IV<br>
+            Delivery Path
+          </aside>
+          <div class="section-body">
+            <h2>Section IV · Delivery discipline decides whether the first version proves the right thing</h2>
+            <div class="comparison-grid">
+              <article class="comparison-card">
+                <h3>Difficulty Faced</h3>
+                <p>The biggest challenge was getting busy managers to actually complete the program. The first cohort of 200 managers had a 28% completion rate -- most dropped off after Module 1. We added competitive leaderboards (engineering vs. product vs. operations vs. finance), weekly 10-minute challenges, and visible progress badges. The second cohort hit 82% completion. The other persistent difficulty was keeping content current. AI capabilities shift monthly, so we built a content update pipeline where the curriculum designer reviews new developments every 4 weeks and updates affected modules.</p>
+                <p>The gamification elements were more nuanced than just adding points. The competitive leaderboards showed anonymized scores by department, so engineering could see they were behind operations. Achievement badges for completing modules became visible on the company's internal profile pages, and the "Vendor BS Detector" certification -- earned by scoring above 85% on all assessments -- became a genuine status symbol. Managers started putting it in their email signatures. The completion rate jump from 28% to 82% was almost entirely driven by the social pressure and recognition elements, not the content itself. The content was the same quality in both cohorts.</p>
+                <p>The assessment design went through a significant revision after the AI Ethics team pushed back. The initial assessments had definitive right/wrong answers, but the ethics team argued that many AI procurement decisions are genuinely ambiguous -- a tool that is a bad fit for one team might be perfect for another. They were right. We redesigned the assessments to evaluate reasoning quality rather than answer correctness. Instead of "Is this claim AI or AGI?" the questions became "Evaluate this vendor claim and explain what evidence you would need to verify it." Scores improved, and more importantly, managers reported the assessments felt relevant to their actual work.</p>
+                <p>The 4-person team (1 curriculum designer, 1 AI engineer, 1 frontend developer, 1 assessment designer) built the initial platform in 12 weeks. Monthly content updates have continued since launch.</p>
+              </article>
+              <article class="comparison-card">
+                <h3>Team Coordination Method</h3>
+                <p>Weekly sync between the curriculum designer and the AI engineer ensured technical accuracy. The assessment designer ran pilot sessions with 10-15 managers from each department before each module launched, collecting feedback on where explanations were confusing or where examples felt too abstract. The frontend developer built the Vendor Claim Decoder as a standalone tool that could also be used outside the learning flow.</p>
+                <p>Best fit: L&amp;D leadership, AI strategy roles, Procurement teams evaluating AI tools</p>
+                <ul class="metric-list">
+                  <li>The Vendor Claim Decoder became the most-used feature -- managers returned to it repeatedly even after completing the course, using it during actual vendor evaluations.</li><li>Department leaderboards created healthy competition. The operations team had the highest completion rate (91%) and became internal advocates for the program.</li>
+                </ul>
+              </article>
+            </div>
+            <figure aria-labelledby="mermaid-caption">
+              <p class="diagram-title">Diagram D · Concept Map Diagram</p>
+              <div class="diagram-stage">
+                <div class="mermaid mermaid-diagram">mindmap
+  root((AI Knowledge&lt;br/&gt;Map))
+    Narrow AI
+      Image&lt;br/&gt;Recognition
+      Speech&lt;br/&gt;Recognition
+      Recommendation&lt;br/&gt;Systems
+    Generative AI
+      Text Generation
+      Image Generation
+      Code Generation
+    AI Agents
+      Tool Use
+      Planning
+      Workflow&lt;br/&gt;Automation
+    AGI
+      General&lt;br/&gt;Reasoning
+      Cross-Domain&lt;br/&gt;Transfer
+      Human-Level&lt;br/&gt;Adaptability</div>
+              </div>
+              <figcaption id="mermaid-caption">This project-specific flow is rendered directly with Mermaid so the visual stays relevant to the operating narrative instead of appearing as source text.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="decision">
+          <aside class="margin-note">
+            Section V<br>
+            Decision Boundary
+          </aside>
+          <div class="section-body">
+            <h2>Section V · The most important design choice is usually the boundary that fails first</h2>
+            <p>The most effective design choice was making managers classify vendor claims themselves before revealing the correct categorization. When a manager labels something as "AGI-level" and then sees it is actually a well-known narrow AI technique, the learning sticks far better than just reading a definition.</p>
+            <p>The Vendor Claim Decoder was originally a supplementary feature. It became the core of the product. Managers used it 3x more often than any other module because it connected directly to their real work -- evaluating tools they were actually considering buying.</p>
+            <p>The ripple effect exceeded what we planned. After completing the program, 3 engineering managers independently started requiring AI vendor evaluations to include a "Capability Classification" section based on the platform's framework. Each vendor claim had to be labeled as narrow AI, near-term plausible, or AGI-speculative, with evidence cited. This was not mandated by leadership or built into any formal process -- the managers adopted it on their own because it saved them time and reduced the back-and-forth with vendors. Within two quarters, the procurement team noticed and started recommending the format to all departments evaluating AI tools.</p>
+            <div class="policy-grid">
+              <article class="policy-card">
+                <h3>Biggest Surprise</h3>
+                <p>Engineering managers were actually harder to train than non-technical managers. They had enough technical knowledge to be overconfident about AI capabilities but not enough depth to recognize where vendor claims crossed from narrow AI into AGI speculation. The operations and finance cohorts, who started with fewer assumptions, scored higher on the final assessments.</p>
+              </article>
+              <article class="policy-card">
+                <h3>Next Step</h3>
+                <p>The next iteration will add a team-level version where an entire project team goes through a condensed 2-hour workshop before kicking off an AI procurement process. The client also wants to integrate the Vendor Claim Decoder directly into their procurement approval workflow so it becomes a required step before any AI tool purchase above $50K.</p>
+              </article>
+            </div>
+            <p class="fine-print">Related directions for the same portfolio theme: agi-case-study-simulator, unified-course-management-platform, prompt-reliability-workflow.</p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="rail">
+        <h2>Review Rail</h2>
+        <p>AI Education</p>
+        <p style="margin:8px 0 12px;">AI / ML Systems</p>
+        <ul>
+          <li>Commercial angle: Enterprise site license ($85K/year) + monthly content updates</li>
+          <li>Critical control: Source-linked claims, monthly content refresh</li>
+          <li>Team: 4 people, 12-week build, 1,800 managers trained</li>
+        </ul>
+        <h2 style="margin-top:18px;">Related Threads</h2>
+        <ul>
+          <li>Agi Case Study Simulator</li><li>Unified Course Management Platform</li><li>Prompt Reliability Workflow</li>
+        </ul>
+      </aside>
+    </div>
+
+    <p class="footer-note">This document follows the same editorial pattern as the NPA case study template: monochrome sections, margin-note navigation, summary strip, sticky review rail, and inline SVG figures.</p>
+  </div>
+  <script type="application/json" id="blog-config">{"slug": "agi-vs-ai-interactive-learning-platform"}</script>
+</body>
+</html>
